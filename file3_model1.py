@@ -2,7 +2,7 @@ import nflreadpy as nfl
 import numpy as np
 import pandas as pd
 
-def recyM1(player_name, season, week):
+def receiving_yards_model1(player_name, season, week):
     player_stats_db = nfl.load_player_stats([season]).to_pandas()
     team_stats_db = nfl.load_team_stats([season]).to_pandas()
     schedule_db = nfl.load_schedules([season]).to_pandas()
@@ -44,6 +44,4 @@ def recyM1(player_name, season, week):
     predicted_recy = pass_attempts_per_game * target_share * catch_rate * yards_per_rec
 
     
-    return {
-        "recyM1_prediction": round(float(predicted_recy), 2)
-    }
+    return round(float(predicted_recy), 2)

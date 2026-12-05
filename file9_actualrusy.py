@@ -6,7 +6,7 @@ season = 2026
 # Loading all players' stats
 
 player_stats_db = nfl.load_player_stats(seasons=[2024, 2025, 2026]).to_pandas()
-team_stats_db = nfl.load_team_stats().to_pandas()
+team_stats_db = nfl.load_team_stats(seasons=[2024, 2025, 2026]).to_pandas()
 schedule_db = nfl.load_schedules().to_pandas()
 pbp_db = nfl.load_pbp().to_pandas()
 

@@ -1,9 +1,6 @@
 import nflreadpy as nfl
 import numpy as np
 import pandas as pd
-
-from file5_actualrecy import getActualGameStats
-
 def getDefenseStats(team, season, week):
     player_stats_db = nfl.load_player_stats([season]).to_pandas()
 
@@ -62,7 +59,7 @@ def getUpcomingOpponent(player_name, season, week):
     # 3. Return upcoming defense
     return opponent_upcoming
 
-def recyM2(player_name, season, week):
+def receiving_yards_model2(player_name, season, week):
     player_stats_db = nfl.load_player_stats([season]).to_pandas()
 
     # 1. Define basic variables
@@ -89,7 +86,4 @@ def recyM2(player_name, season, week):
     # 3. Predict total receiving yards this upcoming game
     predicted_recy = average_player_tgts * average_allowed_recyPtgt
 
-    return {
-        "recyM2_prediction": round(float(predicted_recy), 2),
-        "upcoming_opponent" : upcoming_defense
-    }
+    return round(float(predicted_recy), 2)
